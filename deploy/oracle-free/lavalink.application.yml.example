@@ -1,0 +1,36 @@
+server:
+  port: 2333
+
+lavalink:
+  plugins:
+    - dependency: "com.github.topi314.lavasrc:lavasrc-plugin:4.8.1"
+      repository: "https://maven.lavalink.dev/releases"
+      snapshot: false
+
+plugins:
+  lavasrc:
+    providers:
+      - "ytsearch:\"%ISRC%\""
+      - "ytsearch:%QUERY%"
+      - "scsearch:%QUERY%"
+    sources:
+      spotify: true
+      deezer: true
+      youtube: false
+      ytdlp: false
+    spotify:
+      clientId: "SEU_SPOTIFY_CLIENT_ID"
+      clientSecret: "SEU_SPOTIFY_CLIENT_SECRET"
+      countryCode: "BR"
+      resolveArtistsInSearch: true
+    deezer:
+      formats: [ "MP3_128", "MP3_320", "FLAC" ]
+
+spring:
+  main:
+    banner-mode: "off"
+
+logging:
+  level:
+    root: INFO
+    lavalink: INFO

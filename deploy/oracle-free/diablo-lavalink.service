@@ -1,0 +1,21 @@
+[Unit]
+Description=Diablo Lavalink
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=diablo-bot
+Group=diablo-bot
+WorkingDirectory=/opt/diablo-bot/tools/lavalink
+EnvironmentFile=/opt/diablo-bot/.env
+Environment=MALLOC_ARENA_MAX=2
+ExecStart=/usr/bin/java -Xms64m -Xmx320m -XX:+UseG1GC -XX:MaxGCPauseMillis=100 -jar /opt/diablo-bot/tools/lavalink/Lavalink.jar
+Restart=always
+RestartSec=10
+TimeoutStopSec=30
+MemoryMax=420M
+SuccessExitStatus=143
+
+[Install]
+WantedBy=multi-user.target

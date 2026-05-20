@@ -1,0 +1,9 @@
+[Unit]
+Description=Diablo Bot SQLite backup and WAL checkpoint
+
+[Service]
+Type=oneshot
+User=diablo-bot
+Group=diablo-bot
+Environment=PROJECT_DIR=/opt/diablo-bot
+ExecStart=/usr/local/sbin/diablo-db-maintenance

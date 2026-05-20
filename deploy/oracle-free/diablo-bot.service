@@ -1,0 +1,23 @@
+[Unit]
+Description=Diablo Discord Bot
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=diablo-bot
+Group=diablo-bot
+WorkingDirectory=/opt/diablo-bot
+Environment=PYTHONUNBUFFERED=1
+Environment=HOME=/opt/diablo-bot
+EnvironmentFile=-/opt/diablo-bot/.env
+ExecStart=/opt/diablo-bot/.venv/bin/python /opt/diablo-bot/main.py
+Restart=always
+RestartSec=600
+TimeoutStartSec=150
+TimeoutStopSec=30
+MemoryMax=220M
+
+[Install]
+WantedBy=multi-user.target

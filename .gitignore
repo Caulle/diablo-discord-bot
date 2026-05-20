@@ -1,0 +1,24 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+*.py[cod]
+*.log
+*.tsbuildinfo
+node_modules/
+dist/
+logs/
+dashboard/logs/
+data/
+.test_tmp/
+.test-tmp/
+
+# Local audio/runtime binaries are installed or downloaded outside Git.
+tools/*.zip
+tools/*.tmp
+tools/ffmpeg/
+tools/lavalink/*.jar
+tools/lavalink/*.pid
+tools/lavalink/application.yml
+tools/lavalink/logs/
+tools/lavalink/plugins/

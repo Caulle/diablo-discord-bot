@@ -1,0 +1,10 @@
+{
+  "name": "discord-bot-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "frontend:dev": "npm --prefix frontend run dev",
+    "frontend:build": "npm --prefix frontend run build",
+    "backend:dev": "uvicorn app.main:app --reload --app-dir backend"
+  }
+}

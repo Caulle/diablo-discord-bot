@@ -1,0 +1,17 @@
+[project]
+name = "discord-bot-dashboard-backend"
+version = "0.1.0"
+description = "FastAPI backend for the Discord bot dashboard."
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi==0.115.6",
+    "uvicorn[standard]==0.34.0",
+    "pydantic-settings==2.7.1",
+    "httpx==0.28.1",
+    "itsdangerous==2.2.0",
+    "aiosqlite==0.21.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"

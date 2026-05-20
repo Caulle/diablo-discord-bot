@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ACTION="${1:-}"
+LAVALINK_SERVICE="${LAVALINK_SERVICE:-diablo-lavalink.service}"
+POT_SERVICE="${POT_SERVICE:-diablo-youtube-pot.service}"
+LAVALINK_PORT="${LAVALINK_PORT:-2333}"
+START_TIMEOUT="${START_TIMEOUT:-90}"
+
+wait_for_lavalink() {
+  for _ in $(seq 1 "${START_TIMEOUT}"); do
+    if ss -ltn | grep -q ":${LAVALINK_PORT} "; then
+      return 0
+    fi
+    sleep 1
+  done
+  echo "Lavalink did not become ready on port ${LAVALINK_PORT}" >&2
+  return 1
+}
+
+case "${ACTION}" in
+  start)
+    if systemctl list-unit-files "${POT_SERVICE}" >/dev/null 2>&1; then
+      systemctl start "${POT_SERVICE}" || true
+    fi
+    systemctl start "${LAVALINK_SERVICE}"
+    wait_for_lavalink
+    ;;
+  stop)
+    systemctl stop "${LAVALINK_SERVICE}" || true
+    if systemctl list-unit-files "${POT_SERVICE}" >/dev/null 2>&1; then
+      systemctl stop "${POT_SERVICE}" || true
+    fi
+    ;;
+  status)
+    systemctl is-active "${LAVALINK_SERVICE}" || true
+    if systemctl list-unit-files "${POT_SERVICE}" >/dev/null 2>&1; then
+      systemctl is-active "${POT_SERVICE}" || true
+    fi
+    ;;
+  *)
+    echo "Usage: $0 {start|stop|status}" >&2
+    exit 2
+    ;;
+esac
